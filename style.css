@@ -1,144 +1,90 @@
-
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
-
-*{
-    margin: 0;
-    padding: o;
-    box-sizing: border-box;
-    font-family: "Poppins", sans-serif;
+:root {
+  color-scheme: dark;
+  --bg: #171923;
+  --surface: #202433;
+  --text: #f5f7ff;
+  --muted: #b7bfd3;
+  --accent: #5db9ee;
+  --accent-strong: #3877ff;
 }
-.protfolio-container{
-  min-height: 100vh;
-  width: 100%;
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Poppins", sans-serif;
+  line-height: 1.7;
+}
+a { color: inherit; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1rem clamp(1.25rem, 6vw, 6rem);
+  background: rgb(23 25 35 / 92%);
+  border-bottom: 1px solid rgb(255 255 255 / 8%);
+  backdrop-filter: blur(14px);
 }
-.navlist{
-    display: flex;
-    gap: 3.5rem;
-   height: 15vh;
-    width: 100%;
-    justify-content: center;
-    align-items: center;
-    position:fixed
+.brand { font-size: 1.6rem; font-weight: 800; text-decoration: none; }
+.brand span, .hero h1 span { color: var(--accent); }
+nav { display: flex; flex-wrap: wrap; gap: clamp(1rem, 3vw, 2.5rem); }
+nav a { color: var(--muted); font-size: .9rem; text-decoration: none; }
+nav a:hover { color: var(--accent); }
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(260px, .7fr);
+  align-items: center;
+  gap: 3rem;
+  min-height: 78vh;
+  padding: 5rem clamp(1.25rem, 8vw, 8rem);
+  background: linear-gradient(115deg, #202433 0%, #171923 65%);
 }
-
-.navlist li {
-    list-style:none;
+.hero-copy { max-width: 760px; }
+.eyebrow { margin: 0 0 .6rem; color: var(--accent); font-size: .8rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+.hero h1 { margin: 0; font-size: clamp(3rem, 7vw, 5.8rem); line-height: 1.12; }
+.hero h2 { margin: 1.2rem 0 .7rem; font-size: clamp(1.1rem, 2vw, 1.45rem); }
+.intro, .section > p:not(.eyebrow) { max-width: 680px; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 48px; padding: .7rem 1.2rem; border: 1px solid var(--accent); border-radius: .65rem; font-weight: 600; text-decoration: none; transition: transform .2s ease, background .2s ease; }
+.button:hover { transform: translateY(-2px); }
+.button-primary { background: var(--accent); color: #101827; }
+.button-outline { color: var(--accent); }
+.hero-art {
+  width: min(100%, 360px);
+  aspect-ratio: 1;
+  justify-self: center;
+  border: 5px solid rgb(255 255 255 / 75%);
+  border-radius: 50%;
+  background: url("./WhatsApp%20Image%202025-12-19%20at%2013.37.41.jpeg") center 30% / cover no-repeat, linear-gradient(135deg, #3877ff, #202433);
+  box-shadow: 0 0 2rem rgb(56 119 255 / 35%);
 }
-.navlist li a{
-    text-decoration: none;
-    text-transform: uppercase;
-    font-size: 1rem;
-    color: #fff;
+.section { padding: 5rem clamp(1.25rem, 8vw, 8rem); }
+.section h2 { margin: 0 0 1rem; font-size: clamp(2rem, 4vw, 3rem); }
+.projects { background: #1d2230; }
+.project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; margin-top: 2rem; }
+.project-card { padding: 1.5rem; border: 1px solid rgb(255 255 255 / 9%); border-radius: 1rem; background: var(--surface); }
+.project-card h3 { margin-top: 0; }
+.project-card p { color: var(--muted); }
+.project-card a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.project-card a:hover { text-decoration: underline; }
+.contact { text-align: center; }
+.contact > p:not(.eyebrow) { margin-inline: auto; }
+footer { padding: 1.5rem; border-top: 1px solid rgb(255 255 255 / 8%); color: var(--muted); text-align: center; font-size: .85rem; }
+@media (max-width: 760px) {
+  .site-header { align-items: flex-start; flex-direction: column; gap: .5rem; }
+  nav { gap: 1rem; }
+  .hero { grid-template-columns: 1fr; min-height: auto; padding-block: 4rem; }
+  .hero-art { grid-row: 1; width: min(65vw, 260px); }
+  .project-grid { grid-template-columns: 1fr; }
 }
-left-container, .right-container {
-    height: 100vh;
-    display: flex;
-    align-items: center ;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; }
 }
-
-.left-container {
-    background: #262525;
-    width: 70%;
-    padding-left: 3rem;
-}
-.right-container {
-    background:linear-gradient(#3877FF,#262525 );
-    width: 30%;}
-.icons .fa-brands{
-    color: rgb(11, 103, 240);
-    font: size 2.5rem;
-}
-.icons{
-    display:flex;
-    flex-direction: coloumn;
-    justify-content:right;
-    align-items:center;
-    gap: 5rem;
-}
-content {
-  margin-left:8%;
-  margin-bottom:5%;
-}
-
-.content .intro{
-  font-size:2rem;
-  color: #fff;
-}
-.content .intro span{
-    color: #5DB9EE;
-}
-.content h1{
-    font-size: 4rem;
-    color: #5DB9EE;
-}
-content.detail {
-  font-size: 1.1rem;
-  color: #fff;
-  max-width: 38rem;
-  margin: 1.1rem 0 3rem 0;
-  line-height: 1.8rem;
-}
-.btn-container button{
-    border: .1rem solid  #5DB9EE;
-    font-size: 1.1rem;
-    padding: .8rem 1.5rem;
-    border-radius: 0.5rem;
-    cursor: pointer;
-    transition: .5s ease;
-}
-
-button:nth-child(1) {
-  background:#5DB9EE;
-  color: #262525;
-}
-
-button:nth-child(2) {
-  background:transparent;
-  color: #5D89EE;
-  margin-left: 2rem;
-}
-button:nth-child(1):hover{
-        background: transparent;
-        color:#5DB9EE;}
-button:nth-child(2):hover{
-    background:hsl(202, 81%, 65%);
-    color:#262525;}
-    .icons .fa-brands:hover{
-  cursor: pointer;
-  background: linear-gradient(#fff, #3877ff);
- -webkit-background-clip: text;
--webkit-text-fill-color: transparent;
-    }
- .design .circle {
-    aspect-ratio: 1;
-    position: absolute;
-    border-radius: 50%;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%,-50%);
-}
-
-.circle:nth-child(1) {
-    background:linear-gradient(90deg,transparent 50%,#262525 50%);
-    width: 38rem;
-}
-
-.circle:nth-child(2)  {
-    margin-bottom: 20rem;
-    width: 30rem;
-    background-image: url("image/WhatsApp\ Image\ 2025-12-19\ at\ 13.37.41.jpeg");
-    background-size: 30rem;
-    background-repeat: no-repeat;
-    border: 0.5rem solid white;
-    box-shadow: 
-        0 0 1rem #fff,
-        inset 0 0 1rem #fff,
-        0 0 2rem #3877FF,
-        inset 0 0 2rem #3877FF,
-        0 0 4rem #3877FF,
-        inset 0 0 4rem #3877FF;
-   }
-
-
-
